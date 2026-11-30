@@ -1,5 +1,5 @@
-const VER = 'turborush-v1.0.0';
-const CORE = ['./', 'index.html', 'style.css?v=1.0.0', 'app.js?v=1.0.0', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VER = 'turborush-v1.0.1';
+const CORE = ['./', 'index.html', 'style.css?v=1.0.1', 'app.js?v=1.0.1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VER).then((c) => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VER).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

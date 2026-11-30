@@ -8,7 +8,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* ============ TURBO RUSH · core ============ */
-const CFG = { VERSION: '1.0.0' };
+const CFG = { VERSION: '1.0.1' };
 const TOUCH = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 const $ = (id) => document.getElementById(id);
 const TAU = Math.PI * 2;
@@ -1050,6 +1050,7 @@ function fxSmoke(x, y, z, vx, vz, s, a, col) { const c = col || [0.8, 0.8, 0.82]
 function fxSpark(x, y, z, vx, vy, vz) { FX.fire.emit(x, y, z, vx + (Math.random() - 0.5) * 6, vy + Math.random() * 4, vz + (Math.random() - 0.5) * 6, 0.35 + Math.random() * 0.3, 0.35, 0.05, 1, 0.75, 0.3, 1, 18); }
 function fxBoom(x, y, z) { for (let i = 0; i < 22; i++) { const a = Math.random() * TAU, b = Math.random() * 7; FX.fire.emit(x, y, z, Math.cos(a) * b, 3 + Math.random() * 7, Math.sin(a) * b, 0.5 + Math.random() * 0.4, 2.2, 0.4, 1, 0.5 + Math.random() * 0.3, 0.15, 1, 4); } for (let i = 0; i < 10; i++) FX.smoke.emit(x, y, z, (Math.random() - 0.5) * 6, 2 + Math.random() * 3, (Math.random() - 0.5) * 6, 1.4, 1.5, 5, 0.25, 0.25, 0.28, 0.7, 0); }
 function fxLines(dt, k) {
+  if (!FX.cv) { FX.cv = $('fx'); FX.g = FX.cv && FX.cv.getContext('2d'); if (!FX.g) return; }
   const cv = FX.cv, g = FX.g, w = cv.width = window.innerWidth, h = cv.height = window.innerHeight;
   g.clearRect(0, 0, w, h); FX.speedK = damp(FX.speedK, k, 5, dt);
   if (FX.flash > 0.01) { g.fillStyle = `rgba(255,255,255,${FX.flash * 0.35})`; g.fillRect(0, 0, w, h); }
