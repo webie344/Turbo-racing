@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Turbo Rush</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1.0.1">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
+
+<!-- LOADING -->
+<div id="loading" class="screen show"><div class="ld-box"><div class="logo">TURBO<b>RUSH</b></div><div id="ld-txt">LOADING…</div><div class="ld-bar"><i id="ld-fill"></i></div></div></div>
+
+<!-- SPLASH -->
+<div id="splash" class="screen">
+  <div class="logo big">TURBO<b>RUSH</b></div>
+  <div class="tag">STREET RACING · NITRO · CHAOS</div>
+  <button id="b-start" class="btn big pulse">TAP TO START</button>
+  <button id="b-install" class="btn ghost small hidden">INSTALL APP</button>
+  <div class="ver" id="ver"></div>
+</div>
+
+<!-- MAIN MENU -->
+<div id="menu" class="screen">
+  <div class="topbar"><div class="logo small">TURBO<b>RUSH</b></div><div class="coins"><span class="ci"></span><b id="m-coins">0</b></div></div>
+  <div class="menu-col">
+    <button id="b-play" class="btn big">RACE</button>
+    <button id="b-garage" class="btn">GARAGE</button>
+    <button id="b-settings" class="btn">SETTINGS</button>
+    <div class="stat-line"><span>RACES <b id="m-races">0</b></span><span>WINS <b id="m-wins">0</b></span></div>
+  </div>
+</div>
+
+<!-- DRIVER -->
+<div id="driverS" class="screen">
+  <div class="topbar"><button class="btn small ghost b-back">‹ BACK</button><div class="title">CHOOSE YOUR DRIVER</div><div class="coins"><span class="ci"></span><b class="m-coins">0</b></div></div>
+  <button class="arrow left" id="d-prev">‹</button><button class="arrow right" id="d-next">›</button>
+  <div class="panel bottom">
+    <div class="p-name" id="d-name"></div><div class="p-sub" id="d-title"></div>
+    <div class="perk" id="d-perk"></div><div class="bio" id="d-bio"></div>
+    <div class="dots" id="d-dots"></div>
+    <button class="btn big" id="d-ok">SELECT DRIVER</button>
+  </div>
+  <div id="d-load" class="mini-load hidden">LOADING DRIVER…</div>
+</div>
+
+<!-- CAR -->
+<div id="carS" class="screen">
+  <div class="topbar"><button class="btn small ghost b-back">‹ BACK</button><div class="title" id="c-title">CHOOSE YOUR CAR</div><div class="coins"><span class="ci"></span><b class="m-coins">0</b></div></div>
+  <button class="arrow left" id="c-prev">‹</button><button class="arrow right" id="c-next">›</button>
+  <div class="side-panel">
+    <div class="p-name" id="c-name"></div><div class="p-sub" id="c-cls"></div><div class="bio" id="c-desc"></div>
+    <div class="bars">
+      <div class="bar"><span>SPEED</span><i><u id="s-spd"></u></i></div>
+      <div class="bar"><span>HANDLING</span><i><u id="s-hnd"></u></i></div>
+      <div class="bar"><span>NITRO</span><i><u id="s-nit"></u></i></div>
+    </div>
+    <div class="swatches" id="c-paints"></div>
+    <div class="upg" id="c-upg"></div>
+  </div>
+  <div class="panel bottom slim"><button class="btn big" id="c-ok">NEXT</button></div>
+</div>
+
+<!-- TRACK -->
+<div id="trackS" class="screen">
+  <div class="topbar"><button class="btn small ghost b-back">‹ BACK</button><div class="title">CHOOSE A TRACK</div><div class="coins"><span class="ci"></span><b class="m-coins">0</b></div></div>
+  <div class="cards" id="t-cards"></div>
+  <div class="panel bottom slim"><div class="laps">LAPS <button class="chip" data-l="2">2</button><button class="chip" data-l="3">3</button></div><button class="btn big" id="t-ok">START RACE</button></div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="screen">
+  <div class="h-pos"><b id="h-pos">1</b><span>/8</span><div class="h-lap">LAP <b id="h-lap">1/3</b></div></div>
+  <div class="h-time"><b id="h-time">0:00.00</b><span id="h-best"></span></div>
+  <div class="h-map"><canvas id="mini" width="150" height="150"></canvas><div class="h-coins"><span class="ci"></span><b id="h-coins">0</b></div></div>
+  <div class="h-speed"><b id="h-spd">0</b><span>KM/H</span><div class="h-gear" id="h-gear">1</div></div>
+  <div class="h-nitro"><i id="h-nit"></i><span>NITRO</span><div class="h-drift" id="h-drift"><u></u><u></u><u></u></div></div>
+  <div class="h-item" id="h-item"><div class="ico" id="h-ico"></div><span id="h-itn"></span></div>
+  <div class="h-warn" id="h-warn"></div>
+  <div class="h-count" id="h-count"></div>
+  <div class="h-pops" id="h-pops"></div>
+  <button class="h-pause" id="b-pause">II</button>
+  <div class="touch" id="touch">
+    <div class="t-left"><button id="t-l" class="tb steer">◀</button><button id="t-r" class="tb steer">▶</button></div>
+    <div class="t-right"><button id="t-item" class="tb round">ITEM</button><button id="t-nit" class="tb round hot">NITRO</button><button id="t-dr" class="tb round">DRIFT</button><button id="t-br" class="tb round dim">BRAKE</button></div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="screen">
+  <div class="res-box">
+    <div class="res-pos" id="r-pos"></div><div class="res-sub" id="r-sub"></div>
+    <div class="res-list" id="r-list"></div>
+    <div class="res-rew" id="r-rew"></div>
+    <div class="res-btns"><button class="btn big" id="r-again">RACE AGAIN</button><button class="btn" id="r-garage">GARAGE</button><button class="btn ghost" id="r-menu">MENU</button></div>
+  </div>
+</div>
+
+<!-- PAUSE -->
+<div id="pause" class="screen"><div class="res-box small"><div class="title">PAUSED</div><button class="btn big" id="p-resume">RESUME</button><button class="btn" id="p-restart">RESTART</button><button class="btn" id="p-cam">CAMERA: <b id="p-camv">CHASE</b></button><button class="btn ghost" id="p-quit">QUIT TO MENU</button></div></div>
+
+<!-- SETTINGS -->
+<div id="settings" class="screen"><div class="res-box small">
+  <div class="title">SETTINGS</div>
+  <div class="row"><span>GRAPHICS</span><button class="btn small" id="s-q">AUTO</button></div>
+  <div class="row"><span>SOUND</span><button class="btn small" id="s-snd">ON</button></div>
+  <div class="row"><span>TILT STEERING</span><button class="btn small" id="s-tilt">OFF</button></div>
+  <div class="row"><span>AUTO ACCELERATE</span><button class="btn small" id="s-auto">OFF</button></div>
+  <div class="row"><span>UNITS</span><button class="btn small" id="s-units">KM/H</button></div>
+  <div class="row"><span>SHOW FPS</span><button class="btn small" id="s-fps">OFF</button></div>
+  <div class="keys">KEYS · ←→/A D steer · ↑/W gas · ↓/S brake · SPACE drift · SHIFT nitro · E item · C camera · R reset · P pause</div>
+  <button class="btn" id="s-back">BACK</button>
+</div></div>
+
+<div id="toast"></div><div id="fps"></div>
+<script type="module" src="app.js?v=1.0.1"></script>
+</body>
+</html>
