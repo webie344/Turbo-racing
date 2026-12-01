@@ -1510,7 +1510,7 @@ const UI = {
   loading(on, txt, p) { const l = $('loading'); l.classList.toggle('show', !!on); if (txt) $('ld-txt').textContent = txt; if (p !== undefined) $('ld-fill').style.width = Math.round(p * 100) + '%'; },
   toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(UI._tt); UI._tt = setTimeout(() => { e.style.display = 'none'; }, 2200); },
   refreshCoins() { for (const e of document.querySelectorAll('.m-coins,#m-coins')) e.textContent = SAVE.coins; $('m-races').textContent = SAVE.races; $('m-wins').textContent = SAVE.wins; },
-  showHud(on) { for (const s of FLOW) $(s).classList.remove('show'); $('hud').classList.toggle('show', on); $('touch').classList.toggle('on', TOUCH && on); $('touch').classList.toggle('tilt', !!SAVE.set.tilt); },
+  showHud(on) { if (on) for (const s of FLOW) $(s).classList.remove('show'); $('hud').classList.toggle('show', on); $('touch').classList.toggle('on', TOUCH && on); $('touch').classList.toggle('tilt', !!SAVE.set.tilt); },
   setCountdown(t) { const e = $('h-count'); e.textContent = t; e.style.display = t ? 'block' : 'none'; if (t) { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; } },
   popup(text, cls) { const box = $('h-pops'); if (!box) return; while (box.children.length > 3) box.removeChild(box.firstChild); const d = document.createElement('div'); d.className = 'pop ' + (cls || ''); d.textContent = text; box.appendChild(d); setTimeout(() => d.remove(), 1700); },
   warn(msg, danger) { const w = $('h-warn'); w.style.display = msg ? 'block' : 'none'; w.textContent = msg; w.classList.toggle('danger', !!danger); },
